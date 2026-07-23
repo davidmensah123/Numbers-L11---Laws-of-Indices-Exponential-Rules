@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laws of Indices - Interactive Mathematics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Kalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering TeX formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwritten {
+            font-family: 'Kalam', cursive;
+        }
+        /* Grey school graph grid background */
+        .grid-bg {
+            background-color: #f1f5f9; /* slate-100 */
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen text-slate-800 flex flex-col pb-12">
+
+    <!-- Header Tracker -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-indigo-600 shadow-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2 mt-1">
+                    <i class="fa-solid fa-superscript text-indigo-600"></i> Laws of Indices & Exponent Rules
+                </h1>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Multiplying, Dividing, Power of Power, Zero/Negative Indices, Fractional Powers & Base Changes</p>
+            </div>
+            
+            <!-- Dynamic progress tracker -->
+            <div class="flex items-center gap-4 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 shadow-inner">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Milestones Met</p>
+                    <p class="text-sm font-extrabold text-indigo-800" id="progress-score">0 / 45 Tasks Completed</p>
+                </div>
+                <div class="w-24 md:w-32 bg-slate-200 h-3.5 rounded-full overflow-hidden relative border border-slate-300">
+                    <div id="progress-bar-fill" class="bg-indigo-600 h-full w-0 transition-all duration-700"></div>
+                </div>
+                <div class="pl-2 border-l-2 border-slate-300 text-center">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Total Score</p>
+                    <p class="text-base font-black text-amber-500 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star animate-pulse"></i> 
+                        <span id="stars-count" class="text-slate-900">0</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast Popup -->
+    <div id="notification-toast" class="fixed top-24 right-4 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-xl shadow-2xl border-2 border-indigo-500 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none flex items-start gap-3">
+        <div class="p-1 rounded-full bg-indigo-600" id="toast-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm" id="toast-title">Notice</h4>
+            <p class="text-xs text-slate-300 mt-0.5" id="toast-message">Feedback statement.</p>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 mt-8 space-y-8">
+
+        <!-- Objectives Card -->
+        <section class="bg-indigo-50/90 backdrop-blur-sm border-2 border-indigo-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-100/50 rounded-full -mr-8 -mt-8 flex items-center justify-center">
+                <i class="fa-solid fa-layer-group text-indigo-300 text-6xl"></i>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="z-10 w-full">
+                    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Learning Objectives</h2>
+                    <p class="text-xs text-indigo-900 font-semibold mt-1">Master fundamental index operations, fractional roots, negative reciprocals, and algebraic index equations:</p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs font-semibold text-slate-700">
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Apply multiplication ($x^a \times x^b = x^{a+b}$), division ($x^a \div x^b = x^{a-b}$), and power rules ($(x^a)^b = x^{ab}$).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Evaluate zero indices ($x^0 = 1$) and negative indices ($x^{-n} = \frac{1}{x^n}$, $(a/b)^{-n} = (b/a)^n$).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Simplify fractional powers ($x^{m/n} = (\sqrt[n]{x})^m$) and apply powers to algebraic product terms.</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Solve equations involving changing bases (e.g. $27^x = 9^{30}$) and reverse fractional powers.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Starter: Index Terminology & Basic Evaluation -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-indigo-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-700 text-xl font-black">1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Starter: Index Terminology & Basic Evaluation</h2>
+                    <p class="text-sm text-slate-500">Understanding base numbers, exponents, and evaluating simple integer powers.</p>
+                </div>
+            </div>
+
+            <!-- Conceptual Card & Interactive Sandbox -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+                
+                <!-- Terminology Card -->
+                <div class="lg:col-span-5 bg-slate-900 text-slate-100 p-5 rounded-2xl border-4 border-slate-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[9px] bg-indigo-600 text-white font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">Terminology</span>
+                            <i class="fa-solid fa-circle-info text-indigo-400"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-indigo-300">Base, Exponent & Power</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            In the expression $3^4$:
+                        </p>
+                        <ul class="space-y-1 mt-2 text-xs font-mono">
+                            <li><strong class="text-indigo-400">Base:</strong> $3$ (the number being multiplied)</li>
+                            <li><strong class="text-indigo-400">Exponent / Index:</strong> $4$ (how many times the base appears)</li>
+                            <li><strong class="text-indigo-400">Power:</strong> The entire expression $3^4 = 3 \times 3 \times 3 \times 3 = 81$</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-300 handwritten">
+                        💡 Common Mistake: $3^4$ is NOT $3 \times 4 = 12$. It means 3 multiplied by itself 4 times ($3 \times 3 \times 3 \times 3 = 81$).
+                    </div>
+                </div>
+
+                <!-- Interactive Exponent Expansion Visualizer -->
+                <div class="lg:col-span-7 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px] uppercase">Interactive Exponent Expansion Sandbox</span>
+                    
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-4">
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700">Base ($b$):</label>
+                                <input type="number" id="sim-base" value="3" min="1" max="20" class="w-full border rounded p-1.5 text-center font-mono font-bold" oninput="updateExponentSim()">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700">Exponent ($n$):</label>
+                                <input type="number" id="sim-exp" value="4" min="1" max="10" class="w-full border rounded p-1.5 text-center font-mono font-bold" oninput="updateExponentSim()">
+                            </div>
+                        </div>
+
+                        <!-- Interactive Output Display -->
+                        <div class="bg-slate-900 rounded-xl p-4 min-h-[100px] flex flex-col items-center justify-center text-white font-mono text-center space-y-2" id="sim-exp-output">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Starter Drills -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px] uppercase">Evaluate Basic Integer Powers</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>1) Evaluate $5^2$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-1"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="st-1" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('st-1', 25)" class="px-2 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>2) Evaluate $2^3$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-2"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="st-2" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('st-2', 8)" class="px-2 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>3) Evaluate $3^4$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-3"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="st-3" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('st-3', 81)" class="px-2 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>4) Evaluate $2^5$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-4"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="st-4" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('st-4', 32)" class="px-2 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Three Core Laws of Indices -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-emerald-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 text-xl font-black">2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">The Three Core Laws of Indices</h2>
+                    <p class="text-sm text-slate-500">Multiplying powers (add exponents), dividing powers (subtract exponents), and raising powers (multiply exponents).</p>
+                </div>
+            </div>
+
+            <!-- Law Rules Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-xs">
+                
+                <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 bg-emerald-700 text-white font-bold rounded text-[10px]">1st Law: Multiplication</span>
+                    <h3 class="font-bold text-emerald-900 text-sm">$x^a \times x^b = x^{a+b}$</h3>
+                    <p class="text-slate-700">When multiplying powers with the same base, <strong>add</strong> the exponents.</p>
+                    <p class="font-mono text-emerald-800 text-[11px] bg-white p-2 rounded border border-emerald-200">
+                        $x^3 \times x^2 = (x \cdot x \times x) \cdot (x \cdot x) = x^5$
+                    </p>
+                </div>
+
+                <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 bg-emerald-700 text-white font-bold rounded text-[10px]">2nd Law: Division</span>
+                    <h3 class="font-bold text-emerald-900 text-sm">$x^a \div x^b = x^{a-b}$</h3>
+                    <p class="text-slate-700">When dividing powers with the same base, <strong>subtract</strong> the exponents.</p>
+                    <p class="font-mono text-emerald-800 text-[11px] bg-white p-2 rounded border border-emerald-200">
+                        $\frac{x^5}{x^3} = \frac{x \cdot x \cdot x \cdot x \cdot x}{x \cdot x \cdot x} = x^2$
+                    </p>
+                </div>
+
+                <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-xl space-y-2">
+                    <span class="px-2 py-0.5 bg-emerald-700 text-white font-bold rounded text-[10px]">3rd Law: Power of Power</span>
+                    <h3 class="font-bold text-emerald-900 text-sm">$(x^a)^b = x^{ab}$</h3>
+                    <p class="text-slate-700">When raising a power to a power, <strong>multiply</strong> the exponents together.</p>
+                    <p class="font-mono text-emerald-800 text-[11px] bg-white p-2 rounded border border-emerald-200">
+                        $(x^3)^4 = x^3 \times x^3 \times x^3 \times x^3 = x^{12}$
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Practice Drills Grid -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px] uppercase">Core Index Laws Practice</span>
+                <p class="text-[11px] text-slate-600 font-semibold">Format example: Type <code class="bg-white px-1.5 py-0.5 rounded border font-mono">x^9</code> or <code class="bg-white px-1.5 py-0.5 rounded border font-mono">2^8</code>.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>1) Simplify $x^5 \times x^4$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-1"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-1" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-1', ['x^9', 'x**9'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>2) Simplify $y^{10} \div y^3$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-2"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-2" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-2', ['y^7', 'y**7'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>3) Simplify $(m^4)^5$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-3"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-3" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-3', ['m^20', 'm**20'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>4) Simplify $p \times p^4$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-4"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-4" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-4', ['p^5', 'p**5'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>5) Simplify $\frac{x^3 \times x^5}{x^2}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-5"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-5" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-5', ['x^6', 'x**6'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>6) Simplify $(q^6 \times q^9) \div q^5$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-l1-6"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="l1-6" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('l1-6', ['q^10', 'q**10'])" class="px-2 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Gamified Mastermind Fluency Challenge -->
+        <section class="bg-slate-900 text-white rounded-2xl border-4 border-slate-700 p-6 relative overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between mb-4 flex-wrap gap-4 border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center text-xl font-black">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-amber-400">Mastermind: Index Law Fluency Spot</h2>
+                        <p class="text-xs text-slate-300">Test your rapid-fire indexing skills under time pressure!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">Game Streak</p>
+                        <p class="text-lg font-black text-emerald-400" id="mm-streak">0 Wins</p>
+                    </div>
+                    <button onclick="startMastermindRound()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black text-xs rounded-xl shadow transition">
+                        <i class="fa-solid fa-play mr-1"></i> New Challenge Question
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 text-center space-y-4 max-w-2xl mx-auto">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Question Spotlight</p>
+                <div id="mm-question-text" class="text-2xl font-black text-amber-300 font-mono py-2">
+                    Click "New Challenge Question" to Begin!
+                </div>
+
+                <div id="mm-options-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    <!-- Options populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Zero and Negative Indices -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-cyan-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-700 text-xl font-black">3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Zero & Negative Indices</h2>
+                    <p class="text-sm text-slate-500">Why $x^0 = 1$ and negative exponents represent reciprocals ($x^{-n} = \frac{1}{x^n}$).</p>
+                </div>
+            </div>
+
+            <!-- Pattern Explanation & Rule Box -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                
+                <div class="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-5 space-y-3 text-xs">
+                    <span class="px-2 py-0.5 bg-cyan-700 text-white rounded font-bold text-[10px] uppercase">Pattern Derivation</span>
+                    <h3 class="font-bold text-cyan-900 text-sm">Dividing Down Powers of 3</h3>
+                    <div class="bg-white p-3 rounded-xl border border-cyan-200 font-mono space-y-1 text-center text-slate-800">
+                        <p>$3^3 = 27$ $\xrightarrow{\div 3}$ $3^2 = 9$ $\xrightarrow{\div 3}$ $3^1 = 3$</p>
+                        <p class="text-cyan-700 font-bold">$3^0 = 1$ $\xrightarrow{\div 3}$ $3^{-1} = \frac{1}{3}$ $\xrightarrow{\div 3}$ $3^{-2} = \frac{1}{9} = \frac{1}{3^2}$</p>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">
+                        A negative exponent does NOT make the number negative. It creates a <strong>reciprocal</strong> (flips the base into the denominator)!
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border-4 border-slate-700 space-y-3 text-xs font-mono">
+                    <span class="text-[9px] bg-cyan-500 text-slate-900 font-extrabold px-2 py-0.5 rounded uppercase">Negative Fraction Flips</span>
+                    <p class="text-slate-300">When raising a fraction to a negative power:</p>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-center space-y-1">
+                        <p class="text-amber-300 font-bold">$\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$</p>
+                        <p class="text-emerald-400 text-[11px]">Example: $\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^2 = \frac{9}{4}$</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Zero & Negative Drills -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-cyan-600 text-white rounded font-bold text-[10px] uppercase">Zero & Negative Power Drills</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>1) Evaluate $6^0$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-zn-1"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="zn-1" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('zn-1', 1)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] rounded hover:bg-cyan-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>2) Evaluate $4^{-1}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-zn-2"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="zn-2" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('zn-2', ['1/4', '0.25'])" class="px-2 py-1 bg-cyan-600 text-white text-[10px] rounded hover:bg-cyan-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>3) Evaluate $7^{-2}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-zn-3"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="zn-3" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('zn-3', ['1/49'])" class="px-2 py-1 bg-cyan-600 text-white text-[10px] rounded hover:bg-cyan-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>4) Evaluate $\left(\frac{2}{5}\right)^{-2}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-zn-4"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="zn-4" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('zn-4', ['25/4', '6.25'])" class="px-2 py-1 bg-cyan-600 text-white text-[10px] rounded hover:bg-cyan-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Fractional Indices & Powers of Products -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-amber-500"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 text-xl font-black">4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Fractional Indices & Algebraic Products</h2>
+                    <p class="text-sm text-slate-500">Roots ($x^{1/n} = \sqrt[n]{x}$), composite fractions ($x^{m/n} = (\sqrt[n]{x})^m$), and $(ab)^n = a^n b^n$.</p>
+                </div>
+            </div>
+
+            <!-- Conceptual Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-xs">
+                
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-2">
+                    <span class="px-2 py-0.5 bg-amber-700 text-white rounded font-bold text-[10px] uppercase">Fractional Exponent Rule</span>
+                    <h3 class="font-bold text-amber-900 text-sm">$x^{\frac{m}{n}} = (\sqrt[n]{x})^m$</h3>
+                    <p class="text-slate-700">The <strong>denominator ($n$)</strong> takes the root, and the <strong>numerator ($m$)</strong> raises to the power.</p>
+                    <div class="bg-white p-3 rounded-xl border border-amber-300 font-mono text-center text-amber-900 space-y-1 font-bold">
+                        <p>$27^{\frac{2}{3}} = (\sqrt[3]{27})^2 = 3^2 = 9$</p>
+                        <p class="text-emerald-700 text-[11px]">$16^{-\frac{3}{4}} = \frac{1}{(\sqrt[4]{16})^3} = \frac{1}{2^3} = \frac{1}{8}$</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-2">
+                    <span class="px-2 py-0.5 bg-amber-700 text-white rounded font-bold text-[10px] uppercase">Power of a Product Rule</span>
+                    <h3 class="font-bold text-amber-900 text-sm">$(ab)^n = a^n b^n$</h3>
+                    <p class="text-slate-700">Apply the power to <strong>every coefficient and variable</strong> inside the product!</p>
+                    <div class="bg-white p-3 rounded-xl border border-amber-300 font-mono text-center text-amber-900 space-y-1 font-bold">
+                        <p>$(3x^2 y^3)^2 = 3^2 \cdot x^4 \cdot y^6 = 9x^4 y^6$</p>
+                        <p class="text-emerald-700 text-[11px]">$(8a^6 b^{12})^{\frac{1}{3}} = \sqrt[3]{8} \cdot a^2 \cdot b^4 = 2a^2 b^4$</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Fractional & Product Drills -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase">Fractional & Product Powers Practice</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>1) Evaluate $64^{\frac{1}{2}}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-1"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="fp-1" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('fp-1', 8)" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>2) Evaluate $8^{\frac{2}{3}}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-2"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="fp-2" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('fp-2', 4)" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>3) Evaluate $16^{-\frac{3}{4}}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-3"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="fp-3" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('fp-3', ['1/8', '0.125'])" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>4) Simplify $(2x^3)^4$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-4"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="fp-4" placeholder="Algebraic form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('fp-4', ['16x^12', '16*x^12', '16x**12'])" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>5) Simplify $(27a^9 b^6)^{\frac{1}{3}}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-5"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="fp-5" placeholder="Algebraic form" class="w-28 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('fp-5', ['3a^3b^2', '3a^3 b^2', '3*a^3*b^2'])" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>6) Evaluate $\left(\frac{125}{64}\right)^{-\frac{1}{3}}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-fp-6"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="fp-6" placeholder="Value" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkStrExact('fp-6', ['4/5', '0.8'])" class="px-2 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Advanced: Solving Equations & Changing Bases -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-rose-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-700 text-xl font-black">5</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Advanced: Solving Index Equations & Changing Bases</h2>
+                    <p class="text-sm text-slate-500">Expressing terms with a common base (e.g. $2, 8, 16 \to$ powers of 2) and working backwards.</p>
+                </div>
+            </div>
+
+            <!-- Conceptual Card -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-xs">
+                
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 space-y-2">
+                    <span class="px-2 py-0.5 bg-rose-700 text-white rounded font-bold text-[10px] uppercase">Changing Bases Strategy</span>
+                    <h3 class="font-bold text-rose-900 text-sm">Convert All Terms to Powers of a Common Base</h3>
+                    <p class="text-slate-700">Solve $4^x = 2^{10}$:</p>
+                    <div class="bg-white p-3 rounded-xl border border-rose-200 font-mono text-center text-rose-900 font-bold space-y-1">
+                        <p>$(2^2)^x = 2^{10} \implies 2^{2x} = 2^{10}$</p>
+                        <p class="text-emerald-700">$2x = 10 \implies x = 5$</p>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 space-y-2">
+                    <span class="px-2 py-0.5 bg-rose-700 text-white rounded font-bold text-[10px] uppercase">Solving Fractional Exponent Equations</span>
+                    <h3 class="font-bold text-rose-900 text-sm">Solve $x^{\frac{3}{4}} = 27$</h3>
+                    <p class="text-slate-700">Raise both sides to the reciprocal power $\frac{4}{3}$:</p>
+                    <div class="bg-white p-3 rounded-xl border border-rose-200 font-mono text-center text-rose-900 font-bold space-y-1">
+                        <p>$x = 27^{\frac{4}{3}} = (\sqrt[3]{27})^4 = 3^4 = 81$</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Advanced Drills Grid -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-rose-600 text-white rounded font-bold text-[10px] uppercase">Solving Equations & Base Changes</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>1) Solve $8^x = 2^9$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cb-1"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="cb-1" placeholder="Value of x" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('cb-1', 3)" class="px-2 py-1 bg-rose-600 text-white text-[10px] rounded hover:bg-rose-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>2) Solve $27^x = 9^{30}$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cb-2"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="cb-2" placeholder="Value of x" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('cb-2', 20)" class="px-2 py-1 bg-rose-600 text-white text-[10px] rounded hover:bg-rose-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span>3) Solve $x^{\frac{2}{3}} = 9$:</span>
+                        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cb-3"></i>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="cb-3" placeholder="Value of x" class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('cb-3', 27)" class="px-2 py-1 bg-rose-600 text-white text-[10px] rounded hover:bg-rose-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Section 7: Progress Check & Exam Applications -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-slate-800"></div>
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800 text-xl font-black">6</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Progress Check & Exam Applications</h2>
+                        <p class="text-sm text-slate-500">Comprehensive multi-step assessment across index laws, fractional roots, and changing bases.</p>
+                    </div>
+                </div>
+                <button onclick="revealAllProgressSolutions()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Show All Solutions
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
+                
+                <!-- Card 1 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">1. Combined Simplify</span>
+                        <p class="font-bold text-slate-800 mt-2">Simplify $\frac{(x^3)^4 \times x^5}{x^7}$ as a single power of $x$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-1"></i>
+                        <input type="text" id="pr-1" placeholder="Index form" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkStrExact('pr-1', ['x^10', 'x**10'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">2. Fractional Evaluation</span>
+                        <p class="font-bold text-slate-800 mt-2">Evaluate $36^{-\frac{1}{2}} \times 27^{\frac{2}{3}}$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-2"></i>
+                        <input type="text" id="pr-2" placeholder="Value" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkStrExact('pr-2', ['3/2', '1.5'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">3. Power of Product</span>
+                        <p class="font-bold text-slate-800 mt-2">Simplify $(16a^8 b^{12})^{\frac{3}{4}}$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-3"></i>
+                        <input type="text" id="pr-3" placeholder="Algebraic form" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkStrExact('pr-3', ['8a^6b^9', '8a^6 b^9', '8*a^6*b^9'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px]">4. Base Equation Solving</span>
+                        <p class="font-bold text-slate-800 mt-2">Solve $16^{15} \times 2^x = 8^{34}$ for $x$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-4"></i>
+                        <input type="number" id="pr-4" placeholder="Value of x" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkNumItem('pr-4', 42)" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px]">5. Base Power Expression</span>
+                        <p class="font-bold text-slate-800 mt-2">Express $100^a \times 1000^b$ in the form $10^w$. Find $w$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-5"></i>
+                        <input type="text" id="pr-5" placeholder="Expression for w" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkStrExact('pr-5', ['2a+3b', '2a + 3b', '3b+2a'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px]">6. Reverse Fractional Power</span>
+                        <p class="font-bold text-slate-800 mt-2">Solve $x^{-\frac{2}{3}} = \frac{4}{25}$. Find $x$:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-6"></i>
+                        <input type="text" id="pr-6" placeholder="Value of x" class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkStrExact('pr-6', ['125/8', '15.625'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded">Mark</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-center text-[10px] text-slate-400 py-6 border-t border-slate-200 max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
+        <p>&copy; STEMATRIX EDUCATION</p>
+    </footer>
+
+    <script>
+        let score = 0;
+        const maxScorePossible = 45;
+        const solvedTasks = new Set();
+
+        // Mastermind Game State
+        let currentMMQuestion = null;
+        let mmStreak = 0;
+
+        const mastermindBank = [
+            { q: "$2^3 \\times 2^4$", answer: "$2^7$", options: ["$2^7$", "$2^{12}$", "$4^7$", "$2^1$"] },
+            { q: "$(3^5)^2$", answer: "$3^{10}$", options: ["$3^{10}$", "$3^7$", "$9^5$", "$3^{25}$"] },
+            { q: "$9^{11} \\div 9^2$", answer: "$9^9$", options: ["$9^9$", "$9^{13}$", "$1^9$", "$9^{5.5}$"] },
+            { q: "$7^4 \\times 7^{-2}$", answer: "$7^2$", options: ["$7^2$", "$7^{-8}$", "$7^{-2}$", "$49^2$"] },
+            { q: "$10^5 \\div 10^{-2}$", answer: "$10^7$", options: ["$10^7$", "$10^3$", "$10^{-10}$", "$1^7$"] },
+            { q: "$4^{-2}$", answer: "$\\frac{1}{16}$", options: ["$\\frac{1}{16}$", "$-8$", "$-16$", "$\\frac{1}{8}$"] },
+            { q: "$27^{\\frac{1}{3}}$", answer: "$3$", options: ["$3$", "$9$", "$\\frac{1}{3}$", "$81$"] },
+            { q: "$16^{\\frac{3}{4}}$", answer: "$8$", options: ["$8$", "$12$", "$64$", "$4$"] }
+        ];
+
+        window.onload = function() {
+            updateProgressMetrics();
+            updateExponentSim();
+            startMastermindRound();
+        };
+
+        function triggerToast(title, message, isSuccess = true) {
+            const toast = document.getElementById("notification-toast");
+            const tIcon = document.getElementById("toast-icon");
+            const tTitle = document.getElementById("toast-title");
+            const tMsg = document.getElementById("toast-message");
+
+            tTitle.textContent = title;
+            tMsg.textContent = message;
+
+            if (isSuccess) {
+                toast.classList.replace("border-rose-500", "border-indigo-500");
+                tIcon.className = "p-1 rounded-full bg-indigo-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            } else {
+                toast.classList.replace("border-indigo-500", "border-rose-500");
+                tIcon.className = "p-1 rounded-full bg-rose-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            }
+
+            toast.classList.remove("translate-x-full", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-x-full", "opacity-0");
+            }, 3000);
+        }
+
+        // Numeric Checker
+        function checkNumItem(elementId, expectedNum) {
+            const val = parseFloat(document.getElementById(elementId).value);
+            const icon = document.getElementById(`icon-${elementId}`);
+
+            if (!isNaN(val) && Math.abs(val - expectedNum) < 0.01) {
+                if (icon) icon.className = "fa-solid fa-circle-check text-indigo-600";
+                triggerToast("Correct Answer!", "Numerical result verified.", true);
+                addMilestone(elementId, 1);
+            } else {
+                if (icon) icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                triggerToast("Incorrect", "Check your calculation.", false);
+            }
+        }
+
+        // Exact String Matcher
+        function checkStrExact(elementId, validOptions) {
+            const val = document.getElementById(elementId).value.trim().toLowerCase().replace(/\s+/g, '');
+            const icon = document.getElementById(`icon-${elementId}`);
+
+            const isMatch = validOptions.some(opt => opt.toLowerCase().replace(/\s+/g, '') === val);
+
+            if (isMatch) {
+                if (icon) icon.className = "fa-solid fa-circle-check text-indigo-600";
+                triggerToast("Correct Answer!", "Response verified.", true);
+                addMilestone(elementId, 1);
+            } else {
+                if (icon) icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                triggerToast("Incorrect", "Check formatting and exponent terms.", false);
+            }
+        }
+
+        // Exponent Expansion Simulator
+        function updateExponentSim() {
+            const b = parseInt(document.getElementById("sim-base").value) || 3;
+            const n = parseInt(document.getElementById("sim-exp").value) || 4;
+            const container = document.getElementById("sim-exp-output");
+
+            if (!container) return;
+
+            const expansionArr = Array(n).fill(b).join(" \\times ");
+            const totalVal = Math.pow(b, n);
+
+            container.innerHTML = `
+                <p class="text-amber-300 font-bold text-lg">$${b}^{${n}}$</p>
+                <p class="text-slate-300 text-xs">$${expansionArr}$</p>
+                <p class="text-emerald-400 font-bold text-base">$= ${totalVal.toLocaleString()}$</p>
+            `;
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([container]);
+            }
+        }
+
+        // Mastermind Game Engine
+        function startMastermindRound() {
+            const randomItem = mastermindBank[Math.floor(Math.random() * mastermindBank.length)];
+            currentMMQuestion = randomItem;
+
+            document.getElementById("mm-question-text").innerHTML = randomItem.q;
+
+            const container = document.getElementById("mm-options-container");
+            container.innerHTML = "";
+
+            // Shuffle options
+            const shuffled = [...randomItem.options].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "p-3 bg-slate-700 hover:bg-indigo-600 text-white rounded-xl font-bold font-mono transition text-sm border border-slate-600";
+                btn.innerHTML = opt;
+                btn.onclick = () => answerMastermind(opt === randomItem.answer);
+                container.appendChild(btn);
+            });
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById("mm-question-text"), container]);
+            }
+        }
+
+        function answerMastermind(isCorrect) {
+            if (isCorrect) {
+                mmStreak++;
+                document.getElementById("mm-streak").textContent = `${mmStreak} Wins`;
+                triggerToast("Mastermind Win!", "Correct answer selected!", true);
+            } else {
+                mmStreak = 0;
+                document.getElementById("mm-streak").textContent = "0 Wins";
+                triggerToast("Streak Reset", "Incorrect option selected.", false);
+            }
+            setTimeout(startMastermindRound, 1200);
+        }
+
+        // Reveal All Progress Check Solutions
+        function revealAllProgressSolutions() {
+            document.getElementById("st-1").value = 25;
+            document.getElementById("st-2").value = 8;
+            document.getElementById("st-3").value = 81;
+            document.getElementById("st-4").value = 32;
+
+            document.getElementById("l1-1").value = "x^9";
+            document.getElementById("l1-2").value = "y^7";
+            document.getElementById("l1-3").value = "m^20";
+            document.getElementById("l1-4").value = "p^5";
+            document.getElementById("l1-5").value = "x^6";
+            document.getElementById("l1-6").value = "q^10";
+
+            document.getElementById("zn-1").value = 1;
+            document.getElementById("zn-2").value = "1/4";
+            document.getElementById("zn-3").value = "1/49";
+            document.getElementById("zn-4").value = "25/4";
+
+            document.getElementById("fp-1").value = 8;
+            document.getElementById("fp-2").value = 4;
+            document.getElementById("fp-3").value = "1/8";
+            document.getElementById("fp-4").value = "16x^12";
+            document.getElementById("fp-5").value = "3a^3b^2";
+            document.getElementById("fp-6").value = "4/5";
+
+            document.getElementById("cb-1").value = 3;
+            document.getElementById("cb-2").value = 20;
+            document.getElementById("cb-3").value = 27;
+
+            document.getElementById("pr-1").value = "x^10";
+            document.getElementById("pr-2").value = "3/2";
+            document.getElementById("pr-3").value = "8a^6b^9";
+            document.getElementById("pr-4").value = 42;
+            document.getElementById("pr-5").value = "2a+3b";
+            document.getElementById("pr-6").value = "125/8";
+
+            triggerToast("Solutions Loaded", "All progress check solutions populated.", true);
+        }
+
+        // Progress Metrics
+        function addMilestone(milestoneId, pointReward) {
+            if (!solvedTasks.has(milestoneId)) {
+                solvedTasks.add(milestoneId);
+                score += pointReward;
+                updateProgressMetrics();
+            }
+        }
+
+        function updateProgressMetrics() {
+            const display = document.getElementById("progress-score");
+            const fill = document.getElementById("progress-bar-fill");
+            const stars = document.getElementById("stars-count");
+
+            const currentScore = Math.min(score, maxScorePossible);
+            display.textContent = `${currentScore} / ${maxScorePossible} Tasks Completed`;
+            
+            const percentage = (currentScore / maxScorePossible) * 100;
+            fill.style.width = `${percentage}%`;
+            stars.textContent = currentScore;
+        }
+    </script>
+</body>
+</html>
